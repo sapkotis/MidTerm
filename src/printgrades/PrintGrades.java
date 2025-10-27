@@ -4,7 +4,7 @@
  */
 package printgrades;
 
-import java.util.Scanner;
+
 
 /**This class takes String input grade code a+,a,b,c from user 
  * and calls method gradeDetail to print the 
@@ -23,12 +23,10 @@ public class PrintGrades {
      */
     public static void main(String[] args) 
       {
-    Scanner in =new Scanner(System.in);
-    System.out.println("Enter the student grade code (a+,a,b+,c) in string");
-    String code = in.next();
-    Grades t= new Grades();
-    t.gradeDetail(code); 
+    System.out.println("All Grades:");
+        for (Grade g : Grade.values()) {
+            System.out.println(g + " = " + g.getMessage());
     }  // TODO code application logic here
     
-   
+      }
 }
