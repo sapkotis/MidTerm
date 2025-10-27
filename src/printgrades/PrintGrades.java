@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package printgrades;
-
+import java.util.Scanner;
 
 
 /**This class takes String input grade code a+,a,b,c from user 
@@ -16,17 +16,31 @@ package printgrades;
  * @author srinivsi 
  */
 
+
 public class PrintGrades {
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String[] args) 
-      {
-    System.out.println("All Grades:");
-        for (Grade g : Grade.values()) {
-            System.out.println(g + " = " + g.getMessage());
-    }  // TODO code application logic here
-    
-      }
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.println("Enter the student grade code (A_PLUS, A, B, C):");
+        String userInput = in.next().toUpperCase();
+
+        Grade grade;
+
+        try {
+            grade = Grade.valueOf(userInput);
+        } catch (IllegalArgumentException e) {
+            grade = Grade.INVALID;
+        }
+
+        Grades g = new Grades();
+        g.gradeDetail(grade);
+
+        // also print all possible grades
+        System.out.println("\nAll Grades:");
+        for (Grade gr : Grade.values()) {
+            if (gr != Grade.INVALID) {
+                System.out.println(gr + " = " + gr.getMessage());
+            }
+        }
+    }
 }

@@ -4,24 +4,19 @@
  */
 package printgrades;
 
-/**
- *
- * @author ishan
- */
 public enum Grade {
     A_PLUS("EXCELLENT"),
     A("VERY GOOD"),
     B("GOOD"),
-    C("SATISFACTORY");
+    C("SATISFACTORY"),
+    INVALID("NOT VALID CODE");
 
     private String message;
 
-    // constructor
     Grade(String message) {
         this.message = message;
     }
 
-    // getter
     public String getMessage() {
         return message;
     }
